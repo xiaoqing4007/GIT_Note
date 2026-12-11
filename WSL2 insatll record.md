@@ -13,7 +13,7 @@ WSL安装记录：
 镜像源下载whl文件包。版本Ubuntu22.04.05 LTS
 双击安装，设置密码之类
 
-5.查看已经安装版本 powershell
+5.查看已经安装版 本 powershell
  >>wsl -l -v
  
 6.设置需要默认进去的版本 powershell
