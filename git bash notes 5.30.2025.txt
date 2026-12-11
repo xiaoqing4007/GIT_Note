@@ -1,0 +1,165 @@
+本片用于记录学习Git基本用法的笔记。6-6-2025
+1. Prepair
+windows: install win64 version. Search Gitbash, pin to task area.
+ubuntu: no need to install
+
+关联远程仓库：
+git remote add origin https://github.com/xiaoqing4007/GIT_Note.git
+
+2.Config
+	>>git config --global user.name chenqinghua1126
+	>>git config --global user.email chenqinghua1126@gmail.com (could be a fake email)
+ 	>>git config --global init.default branch main
+
+>>git config –global -h
+>>git help config	
+>>clear
+
+3. Clone
+	>>mkdir Git_Note, then   cd Path: /GIT/Git_Note
+	>>git clone https://github.com/xiaoqing4007/Git-Note.git
+用户名 密码，已经不能用了。
+ Github repo: Settings
+              Developer Settings / Personal access tokens (classic)
+使用密码：只能用 token -----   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
+
+4.提交操作
+
+>>cd D:/GIT/Git_Note
+>>git init   在待提交的路径中创建.git的文件,负责管理，一般不要直接操作该文件夹
+
+>>git add .   //提交全部文件，but .txt文件无法提交上传！！！！只有py，docx等文件可以
+>>git commit -m "commit QC.md"
+
+
+5. 恢复文件
+>>git checkout HAED P3.py
+
+6.clear 清屏幕
+
+7. Build Branch, then add, then remote update
+	>>git clone https://github.com/xiaoqing4007/GIT_Note.git ./clone  添加上游代码库
+	>>cd clone
+	       **>>git branch QC      如果是clone的有QC，则无需新建
+	>>git checkout QC
+	修改代码，添加等操作
+	>>git add .
+	>>git commit -m "QC branch with AWS"
+	>>git remote add QC https://github.com/xiaoqing4007/GIT_Note.git
+	>>git push -u origin QC
+！！！！注意此处，如果上传的文件包含密码之类，是无法上传push的,无法通过审核机制。
+
+
+
+8. 合作项目*****************
+	先Fork到自己的GitHub
+	>>git clone https://github.com/xiaoqing4007/Git-Note.git ./../clone  添加上游代码库
+git branch -r   查看都有哪些分支
+>>git branch -d 0.2   删除分支，必须不在该分支上面，才可以删除。
+git checkout QC(分支名称)
+git clone --branch 分支名 --single-branch https://github.com/用户名/仓库名.git   仅克隆某个分支
+
+	>>git remote add upstream https://github.com/xiaoqing4007/Git-Note.git
+	>>git remote -v   查看当前参与的git项目
+
+合并自己的代码前，如果作者已经更新的代码，则提交前先更新自己本地代码  
+>>git fetch upstream
+>>git merge upstream/main
+
+  合并代码：
+到上游的 github，找到自己提交的分支QC，新建pull请求并加以注释提醒,提交即可
+	修改代码，添加等操作
+	>>git add .
+	>>git commit -m "QC branch with AWS"
+	>>git remote add upstream https://github.com/xiaoqing4007/GIT_Note.git
+	>>git push -u upstream QC
+
+
+********************************************
+VS + Git
+********************************************
+1.终端处 新建 Gitbash 终端
+pwd查看当前路径
+2.
+>>git version
+>>git config --global user.name chenqinghua1126
+>>git config --global user.email chenqinghua1126@gmail.com
+>>git init
+>>git add . 临时提交
+>>git add test.txt
+>>git commit -m "Current commit"
+********************
+>>git commit    则进入vim编辑模式
+	先按i 进入编辑模式
+	输入 注释内容
+	esc 退出编辑模式
+	：wq保存退出
+>>git log    查看提交的信息
+
+或者*********修改完代码，可以看到修改的地方对比。
+直接用 VS 的 Source Control， 添加commit 内容后，右上角commit即可，有时候时间略长。
+
+3. ！！！！**********还原版本***************
+复制提交的 ID编号。
+>>git log   查看编号
+>>git reset --hard ID编号
+
+4. 创建branch
+修改代码， 建新分支>>git branch 0.2
+修改代码， 建新分支>>git branch 0.3
+>>git branch      列举全部分支   or     >>git branch -a
+>>git switch 0.2    切换分支(Win)   or  >>git checkout 0.3
+>>git branch -d 0.2
+>>git switch -c newbr   新建分支的同时进入  git checkout -b feature/你的功能名（ubuntu）
+
+5.上传
+添加网盘 git地址
+>>git remote add origin https://github.com/xiaoqing4007/GIT_Note.git
+>>git push -u origin main
+然后输入邮箱密码即可
+
+6********.参与开源项目*********
+Fork到自己的GitHub
+git clone https://github.com/xiaoqing4007/-.git ./../clone/clone_test
+添加上游代码库
+git remote add upstream http://上游仓库的地址
+git remote -v   查看当前参与的git项目
+git checkout -b feature/你的功能名
+# 修改代码或新增文件
+git add .
+git commit -m "添加了 XXX 功能"
+git push origin feature/你的功能名
+步骤七：在 GitHub 上发起 Pull Request（PR）
+打开你 GitHub 上的仓库
+GitHub 会自动提示你 "Compare & pull request"
+填写 PR 描述，说明你的更改内容和目的
+点击 "Create pull request"
+
+**************如果原项目有更新********
+一次性操作：配置原始仓库作为 upstream
+只需设置一次：
+git remote add upstream https://github.com/开源作者/项目名.git
+git remote -v  # 查看是否添加成功
+
+
+*********每次同步步骤如下：******
+切换到你本地的主分支并更新原始仓库内容
+git checkout main
+git fetch upstream
+git merge upstream/main  # 把原始项目的更新合并进你的本地 main 分支
+#切换到你的 QC 分支
+git checkout QC
+#合并main到你的本地分支QC
+git merge main
+#把同步后的结果推送回你 GitHub 上的 Fork 仓库,远程分支名称 Chen
+git push origin QC:Chen    
+
+
+
+
+
+
+
+
+
+
