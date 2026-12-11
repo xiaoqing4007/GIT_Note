@@ -1,9 +1,14 @@
 WSL安装记录：
+
 0.控制面板设置
+
 1. windows power shell
    >>wsl --set-default-version 2
+   
 2.>>wsl --update
+
 3.>>wsl >>shutdown
+
 4.https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/22.04.5/
 镜像源下载whl文件包。版本Ubuntu22.04.05 LTS
 双击安装，设置密码之类
