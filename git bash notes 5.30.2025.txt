@@ -3,17 +3,29 @@
 windows: install win64 version. Search Gitbash, pin to task area.
 ubuntu: no need to install
 
-关联远程仓库：
-git remote add origin https://github.com/xiaoqing4007/GIT_Note.git
+++++++++++++本地操作：
+1）建文件夹，代码编写
 
-2.Config
+2）>>git init
+可以先提交一个空的分支master，负责后面新建的分支无法提交
+>>git commit --allow-empty =m "第一次提交，空的分支"
+
+3) 建新分支 >>git branch testBranch新分支名字
+   查看全部分支 >>git branch -a
+   切换新的分支 >>git switch testBranch 
+
+4）关联远程仓库：
+>>git remote add origin https://github.com/xiaoqing4007/GIT_Note.git
+此处origin可以是自己起的方便区分不同远程仓库的名称
+
+2.Config  设置提交者的姓名等信息
 	>>git config --global user.name chenqinghua1126
 	>>git config --global user.email chenqinghua1126@gmail.com (could be a fake email)
- 	>>git config --global init.default branch main
-
->>git config –global -h
+ 	>>git config --global init.defaultBranch main   //默认主分支 main
+>>git config --global --list  查看当前注册的信息 用户 邮箱等
+>>git config –global -h 帮助命令
 >>git help config	
->>clear
+>>clear   清屏幕
 
 3. Clone
 	>>mkdir Git_Note, then   cd Path: /GIT/Git_Note
@@ -45,7 +57,7 @@ git remote add origin https://github.com/xiaoqing4007/GIT_Note.git
 	修改代码，添加等操作
 	>>git add .
 	>>git commit -m "QC branch with AWS"
-	>>git remote add QC https://github.com/xiaoqing4007/GIT_Note.git
+	>>git remote add origin https://github.com/xiaoqing4007/GIT_Note.git
 	>>git push -u origin QC
 ！！！！注意此处，如果上传的文件包含密码之类，是无法上传push的,无法通过审核机制。
 
